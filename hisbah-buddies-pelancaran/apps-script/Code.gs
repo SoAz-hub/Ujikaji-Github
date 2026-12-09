@@ -3,24 +3,32 @@
  *
  * Cara pasang: lihat PANDUAN.md (Langkah 1–4).
  *
- *  - doPost: terima satu sokongan dari halaman pelancaran, tambah satu baris.
- *  - doGet : pulangkan jumlah penyokong dan beberapa nama terkini
- *            (nama pertama + negeri sahaja; nombor telefon TIDAK didedahkan).
+ *  - doGet          : paparkan halaman pelancaran (fail Index.html).
+ *  - hantarSokongan : dipanggil oleh borang; tambah satu baris ke Sheet.
+ *  - dapatkanData   : jumlah penyokong + beberapa nama terkini
+ *                     (nama pertama + negeri sahaja; nombor telefon TIDAK didedahkan).
  */
 
 const NAMA_TAB = 'Penyokong';
 const TAJUK = ['Masa', 'Nama Penuh', 'No. Telefon', 'Organisasi / Persatuan', 'Negeri', 'Daerah', 'Persetujuan'];
 const BILANGAN_TERKINI = 5;
 
-function doPost(e) {
+function doGet() {
+  const t = HtmlService.createTemplateFromFile('Index');
+  t.urlApp = ScriptApp.getService().getUrl();
+  return t.evaluate()
+    .setTitle('Pelancaran Digital • Hisbah Buddies 2026')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+}
+
+function hantarSokongan(d) {
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-
-    const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    d = d || {};
 
     // Perangkap spam: medan tersembunyi ini mesti kosong.
-    if (d.laman) return jawab({ ok: true, jumlah: jumlahPenyokong() });
+    if (d.laman) return { ok: true, jumlah: jumlahPenyokong() };
 
     const nama = bersih(d.nama, 100);
     const telefon = normalTelefon(d.telefon);
@@ -28,10 +36,10 @@ function doPost(e) {
     const negeri = bersih(d.negeri, 40);
     const daerah = bersih(d.daerah, 60);
 
-    if (nama.length < 3) return jawab({ ok: false, ralat: 'Sila isi nama penuh.' });
-    if (!/^\+?6?0\d{8,10}$/.test(telefon)) return jawab({ ok: false, ralat: 'Nombor telefon tidak sah.' });
-    if (!negeri) return jawab({ ok: false, ralat: 'Sila pilih negeri.' });
-    if (d.setuju !== true) return jawab({ ok: false, ralat: 'Sila tandakan persetujuan.' });
+    if (nama.length < 3) return { ok: false, ralat: 'Sila isi nama penuh.' };
+    if (!/^\+?6?0\d{8,10}$/.test(telefon)) return { ok: false, ralat: 'Nombor telefon tidak sah.' };
+    if (!negeri) return { ok: false, ralat: 'Sila pilih negeri.' };
+    if (d.setuju !== true) return { ok: false, ralat: 'Sila tandakan persetujuan.' };
 
     const sheet = tab();
 
@@ -40,21 +48,21 @@ function doPost(e) {
     if (n > 0) {
       const sedia = sheet.getRange(2, 3, n, 1).getDisplayValues().flat();
       if (sedia.indexOf(telefon) !== -1) {
-        return jawab({ ok: true, berganda: true, jumlah: n });
+        return { ok: true, berganda: true, jumlah: n };
       }
     }
 
     // Awalan ' supaya Sheet simpan nombor telefon sebagai teks (kekal angka 0 di depan).
     sheet.appendRow([new Date(), nama, "'" + telefon, organisasi || '-', negeri, daerah || '-', 'Ya']);
-    return jawab({ ok: true, jumlah: n + 1 });
+    return { ok: true, jumlah: n + 1 };
   } catch (err) {
-    return jawab({ ok: false, ralat: 'Ralat pelayan. Sila cuba lagi.' });
+    return { ok: false, ralat: 'Ralat pelayan. Sila cuba lagi.' };
   } finally {
     lock.releaseLock();
   }
 }
 
-function doGet() {
+function dapatkanData() {
   const sheet = tab();
   const n = sheet.getLastRow() - 1;
   let terkini = [];
@@ -69,7 +77,7 @@ function doGet() {
       };
     });
   }
-  return jawab({ ok: true, jumlah: Math.max(n, 0), terkini: terkini });
+  return { ok: true, jumlah: Math.max(n, 0), terkini: terkini };
 }
 
 /* ---------- pembantu ---------- */
@@ -98,10 +106,6 @@ function bersih(v, maks) {
 function normalTelefon(v) {
   // Seragamkan ke format tempatan: +60123456789 / 60123456789 -> 0123456789
   return String(v == null ? '' : v).replace(/[\s\-()]/g, '').replace(/^\+?6(?=0)/, '');
-}
-
-function jawab(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Jalankan sekali dari editor (butang Run) untuk cipta tab & tajuk lajur. */
