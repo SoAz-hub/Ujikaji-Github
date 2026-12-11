@@ -289,25 +289,23 @@
           <p class="ralat" id="nama-ralat" hidden></p>
         </div>
         <div class="medan">
+          <label for="negeri">Negeri</label>
+          <select id="negeri" name="negeri" required aria-describedby="negeri-ralat">
+            <option value="">Pilih negeri</option>
+            <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option>
+            <option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option>
+            <option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option>
+            <option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option>
+          </select>
+          <p class="ralat" id="negeri-ralat" hidden></p>
+        </div>
+        <div class="medan">
           <label for="organisasi">Persatuan/BKAN <em>(jika ada)</em></label>
           <input id="organisasi" name="organisasi" autocomplete="organization" maxlength="120">
         </div>
-        <div class="dua">
-          <div class="medan">
-            <label for="negeri">Negeri</label>
-            <select id="negeri" name="negeri" required aria-describedby="negeri-ralat">
-              <option value="">Pilih negeri</option>
-              <option>Johor</option><option>Kedah</option><option>Kelantan</option><option>Melaka</option>
-              <option>Negeri Sembilan</option><option>Pahang</option><option>Perak</option><option>Perlis</option>
-              <option>Pulau Pinang</option><option>Sabah</option><option>Sarawak</option><option>Selangor</option>
-              <option>Terengganu</option><option>W.P. Kuala Lumpur</option><option>W.P. Labuan</option><option>W.P. Putrajaya</option>
-            </select>
-            <p class="ralat" id="negeri-ralat" hidden></p>
-          </div>
-          <div class="medan">
-            <label for="daerah">Daerah <em>(pilihan)</em></label>
-            <input id="daerah" name="daerah" maxlength="60" autocomplete="address-level2">
-          </div>
+        <div class="medan">
+          <label for="daerah">Daerah <em>(pilihan)</em></label>
+          <input id="daerah" name="daerah" maxlength="60" autocomplete="address-level2">
         </div>
         <div class="perangkap" aria-hidden="true">
           <label for="laman">Jangan isi</label><input id="laman" name="laman" tabindex="-1" autocomplete="off">
