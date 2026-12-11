@@ -2,8 +2,8 @@
 
 | | Pautan |
 |---|---|
-| **Halaman pelancaran** (untuk peserta / kod QR) | <https://hisbah-buddies-2026.vercel.app> |
-| **Dashboard AJK** (perlu kata laluan) | <https://hisbah-buddies-2026.vercel.app/dashboard> |
+| **Halaman pelancaran** (untuk peserta / kod QR) | <https://hisbah-buddies.vercel.app> (alamat lama hisbah-buddies-2026.vercel.app masih berfungsi) |
+| **Dashboard AJK** (perlu kata laluan) | <https://hisbah-buddies.vercel.app/dashboard> |
 
 - **Hos:** Vercel, projek `hisbah-buddies-2026` (pasukan *so-az*).
 - **Pangkalan data:** Supabase, projek `hisbah-buddies-2026` (organisasi *JLB Admin*, rantau Singapura).
@@ -40,5 +40,5 @@ Jika kosong, halaman memainkan muzik piano santai yang dijana sendiri.
 
 ## Mod demo
 
-Tambah `?demo` pada pautan (cth. `https://hisbah-buddies-2026.vercel.app/?demo`) untuk mencuba
+Tambah `?demo` pada pautan (cth. `https://hisbah-buddies.vercel.app/?demo`) untuk mencuba
 tanpa menyimpan data.

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pelancaran Digital • Hisbah Buddies 2026</title>
-  <meta name="description" content="Kempen Hisbah Buddies 2026 dilancarkan secara rasmi. Nyatakan sokongan anda sebagai Rakan Hisbah.">
-  <meta property="og:title" content="Kempen Hisbah Buddies 2026 — Dilancarkan!">
+  <title>Pelancaran Digital • Hisbah Buddies</title>
+  <meta name="description" content="Kempen Hisbah Buddies dilancarkan secara rasmi. Nyatakan sokongan anda sebagai Rakan Hisbah.">
+  <meta property="og:title" content="Kempen Hisbah Buddies — Dilancarkan!">
   <meta property="og:description" content="Bersama rakan hisbah, kita saling mengingatkan, membimbing, dan menyuburkan budaya kebaikan. Nyatakan sokongan anda.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://hisbah-buddies-2026.vercel.app/og.jpg">
+  <meta property="og:image" content="https://hisbah-buddies.vercel.app/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c3b2e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230c3b2e'/%3E%3Cg fill='%23e3a63b'%3E%3Crect x='12' y='12' width='24' height='24' rx='2'/%3E%3Crect x='12' y='12' width='24' height='24' rx='2' transform='rotate(45 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%230c3b2e'/%3E%3Ccircle cx='24' cy='24' r='2.8' fill='%23e3a63b'/%3E%3C/svg%3E">
@@ -214,7 +214,7 @@
   <div class="gimik" id="gimik" role="dialog" aria-label="Gimik pelancaran kempen" hidden>
     <button class="gimik__langkau" type="button" id="langkau">Langkau</button>
     <div class="gimik__isi" aria-live="polite">
-      <p class="gimik__label" id="gimik-label">Kempen Hisbah Buddies 2026</p>
+      <p class="gimik__label" id="gimik-label">Kempen Hisbah Buddies</p>
       <div id="gimik-mula">
         <div class="logo-panel"><img src="logo-kempen.webp" alt="Kempen Hisbah Buddies: Misi Hisbah, Kita Jaga Kita" width="1200" height="390"></div>
         <button class="gimik__btn" type="button" id="btn-lancar">Tekan untuk Lancarkan</button>
@@ -238,7 +238,7 @@
           Main Semula Gimik
         </button>
       </div>
-      <h1 class="sr-only">Kempen Hisbah Buddies 2026: Misi Hisbah, Kita Jaga Kita</h1>
+      <h1 class="sr-only">Kempen Hisbah Buddies: Misi Hisbah, Kita Jaga Kita</h1>
       <div class="logo-panel"><img src="logo-kempen.webp" alt="Kempen Hisbah Buddies: Misi Hisbah, Kita Jaga Kita" width="1200" height="390" fetchpriority="high"></div>
       <p class="lencana"><i></i>Kempen Dilancarkan Secara Rasmi</p>
       <p class="hero__mesej"><strong>Terima kasih kerana mengimbas!</strong><br>Bersama rakan hisbah, kita saling mengingatkan, membimbing dan menyuburkan budaya kebaikan secara berterusan.</p>
@@ -312,7 +312,7 @@
         </div>
         <label class="setuju">
           <input type="checkbox" id="setuju" name="setuju" required>
-          <span>Saya bersetuju maklumat ini digunakan oleh penganjur untuk urusan Kempen Hisbah Buddies 2026 sahaja.</span>
+          <span>Saya bersetuju maklumat ini digunakan oleh penganjur untuk urusan Kempen Hisbah Buddies sahaja.</span>
         </label>
         <p class="ralat" id="setuju-ralat" hidden></p>
         <button class="btn-utama" type="submit" id="hantar">
@@ -346,7 +346,7 @@
     </section>
   </main>
 
-  <footer>© 2026 Majlis Gabungan Badan Kebajikan Anak Negeri · #HisbahBuddies</footer>
+  <footer>© Majlis Gabungan Badan Kebajikan Anak Negeri · #HisbahBuddies</footer>
 
   <dialog id="modal" aria-labelledby="modal-tajuk">
     <div class="modal__kepala">
@@ -771,7 +771,7 @@
     }
     $('kongsi').addEventListener('click', async () => {
       const url = URL_APP || location.href.split('#')[0];
-      const kongsi = { title: 'Kempen Hisbah Buddies 2026', text: 'Kempen Hisbah Buddies 2026 sudah dilancarkan! Nyatakan sokongan anda:', url };
+      const kongsi = { title: 'Kempen Hisbah Buddies', text: 'Kempen Hisbah Buddies sudah dilancarkan! Nyatakan sokongan anda:', url };
       if (navigator.share) { try { await navigator.share(kongsi); return; } catch (e) { if (e.name === 'AbortError') return; } }
       try { await navigator.clipboard.writeText(url); toast('Pautan kempen berjaya disalin!'); }
       catch (e) { prompt('Salin pautan ini:', url); }
