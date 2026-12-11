@@ -8,6 +8,8 @@
   <meta property="og:title" content="Kempen Hisbah Buddies 2026 — Dilancarkan!">
   <meta property="og:description" content="Bersama rakan hisbah, kita saling mengingatkan, membimbing, dan menyuburkan budaya kebaikan. Nyatakan sokongan anda.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hisbah-buddies-2026.vercel.app/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c3b2e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230c3b2e'/%3E%3Cg fill='%23e3a63b'%3E%3Crect x='12' y='12' width='24' height='24' rx='2'/%3E%3Crect x='12' y='12' width='24' height='24' rx='2' transform='rotate(45 24 24)'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='6' fill='%230c3b2e'/%3E%3Ccircle cx='24' cy='24' r='2.8' fill='%23e3a63b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,12 +53,17 @@
     .btn-gimik { display: inline-flex; align-items: center; gap: .4rem; background: rgba(247,240,226,.12); border: 1px solid rgba(247,240,226,.28);
       color: var(--cream); border-radius: 999px; padding: .45rem .85rem; font-size: .82rem; font-weight: 700; backdrop-filter: blur(6px); }
     .btn-gimik:hover { background: rgba(247,240,226,.2); }
-    .lencana { display: inline-flex; align-items: center; gap: .5rem; margin-top: 3rem; background: var(--saffron); color: var(--ink);
+    .lencana { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; background: var(--saffron); color: var(--ink);
       border-radius: 999px; padding: .4rem .9rem .4rem .7rem; font-size: .8rem; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
     .lencana i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 0 rgba(12,59,46,.6); animation: denyut 1.8s infinite; }
     @keyframes denyut { 70% { box-shadow: 0 0 0 .5rem rgba(12,59,46,0); } 100% { box-shadow: 0 0 0 0 rgba(12,59,46,0); } }
     .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 10vw, 3.6rem); line-height: 1; letter-spacing: -.03em; margin-top: 1rem; }
     .hero h1 span { color: var(--amber); display: block; }
+    .logo-panel { margin-top: 1.6rem; background: var(--paper); border-radius: 1.25rem; padding: clamp(.9rem, 3vw, 1.4rem) clamp(.8rem, 3vw, 1.5rem);
+      box-shadow: 0 18px 40px -24px rgba(0,0,0,.55); }
+    .logo-panel img { width: 100%; height: auto; display: block; }
+    .hero .lencana { margin-top: 1.25rem; }
+    .gimik .logo-panel { width: min(30rem, 86vw); margin: .5rem auto 2rem; }
     .hero__mesej { margin-top: 1.1rem; font-size: 1.05rem; color: rgba(247,240,226,.9); max-width: 34rem; }
     .hero__mesej strong { color: var(--amber); }
 
@@ -169,11 +176,12 @@
 
     /* ---------- Butang muzik ---------- */
     .muzik { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 70;
-      display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.1rem 0 .9rem; border-radius: 999px;
+      display: inline-grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%;
       border: 0; background: var(--forest); color: var(--cream); font-weight: 800; font-size: .88rem; box-shadow: 0 12px 30px -10px rgba(12,59,46,.7); }
     .muzik:hover { background: var(--emerald); }
-    .muzik .gelombang { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .muzik .gelombang i { width: 3px; background: var(--amber); border-radius: 2px; height: 30%; }
+    .muzik .gelombang { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .muzik:not(.main) .gelombang i { height: 30% !important; opacity: .6; }
+    .muzik .gelombang i { width: 4px; background: var(--amber); border-radius: 2px; height: 30%; }
     .muzik.main .gelombang i { animation: gelombang .9s ease-in-out infinite; }
     .muzik.main .gelombang i:nth-child(2) { animation-delay: -.3s; } .muzik.main .gelombang i:nth-child(3) { animation-delay: -.6s; }
     @keyframes gelombang { 50% { height: 100%; } }
@@ -208,7 +216,7 @@
     <div class="gimik__isi" aria-live="polite">
       <p class="gimik__label" id="gimik-label">Kempen Hisbah Buddies 2026</p>
       <div id="gimik-mula">
-        <p class="gimik__tajuk">Kempen<span>Hisbah Buddies</span></p>
+        <div class="logo-panel"><img src="logo-kempen.webp" alt="Kempen Hisbah Buddies: Misi Hisbah, Kita Jaga Kita" width="1200" height="390"></div>
         <button class="gimik__btn" type="button" id="btn-lancar">Tekan untuk Lancarkan</button>
         <p class="gimik__nota"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Hidupkan bunyi telefon anda</p>
       </div>
@@ -230,9 +238,10 @@
           Main Semula Gimik
         </button>
       </div>
+      <h1 class="sr-only">Kempen Hisbah Buddies 2026: Misi Hisbah, Kita Jaga Kita</h1>
+      <div class="logo-panel"><img src="logo-kempen.webp" alt="Kempen Hisbah Buddies: Misi Hisbah, Kita Jaga Kita" width="1200" height="390" fetchpriority="high"></div>
       <p class="lencana"><i></i>Kempen Dilancarkan Secara Rasmi</p>
-      <h1>Kempen <span>Hisbah Buddies</span></h1>
-      <p class="hero__mesej"><strong>Terima kasih kerana mengimbas!</strong> Bersama rakan hisbah, kita saling mengingatkan, membimbing, dan menyuburkan budaya kebaikan secara berterusan.</p>
+      <p class="hero__mesej"><strong>Terima kasih kerana mengimbas!</strong><br>Bersama rakan hisbah, kita saling mengingatkan, membimbing dan menyuburkan budaya kebaikan secara berterusan.</p>
     </div>
   </header>
 
@@ -272,20 +281,15 @@
     <!-- Borang sokongan -->
     <section class="kad borang" id="bahagian-borang" aria-labelledby="borang-tajuk">
       <h2 id="borang-tajuk">Nyatakan sokongan anda</h2>
-      <p>Isi maklumat ringkas di bawah untuk direkod sebagai Rakan Hisbah.</p>
+      <p>Isi maklumat ringkas di bawah untuk direkod sebagai sokongan Kempen Hisbah Buddies.</p>
       <form id="borang" novalidate>
         <div class="medan">
-          <label for="nama">Nama penuh</label>
+          <label for="nama">Nama</label>
           <input id="nama" name="nama" autocomplete="name" required minlength="3" maxlength="100" aria-describedby="nama-ralat">
           <p class="ralat" id="nama-ralat" hidden></p>
         </div>
         <div class="medan">
-          <label for="telefon">No. telefon</label>
-          <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth. 012-345 6789" required aria-describedby="telefon-ralat">
-          <p class="ralat" id="telefon-ralat" hidden></p>
-        </div>
-        <div class="medan">
-          <label for="organisasi">Organisasi / persatuan <em>(jika ada)</em></label>
+          <label for="organisasi">Persatuan/BKAN <em>(jika ada)</em></label>
           <input id="organisasi" name="organisasi" autocomplete="organization" maxlength="120">
         </div>
         <div class="dua">
@@ -365,7 +369,7 @@
 
   <button class="muzik" type="button" id="muzik" aria-pressed="false" hidden>
     <span class="gelombang" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span id="muzik-teks">Main Muzik</span>
+    <span id="muzik-teks" class="sr-only">Main Muzik</span>
   </button>
 
   <script>
@@ -593,6 +597,7 @@
       b.classList.toggle('main', muzikHidup);
       b.setAttribute('aria-pressed', String(muzikHidup));
       $('muzik-teks').textContent = muzikHidup ? 'Henti Muzik' : 'Main Muzik';
+      b.title = $('muzik-teks').textContent;
     }
     $('muzik').addEventListener('click', () => {
       bukaAudio();
@@ -679,7 +684,6 @@
 
     /* ---------- Borang ---------- */
     const borang = $('borang');
-    const telefonSah = (v) => /^\+?6?0\d{8,10}$/.test(v.replace(/[\s\-()]/g, ''));
     function tandaRalat(id, mesej) {
       const el = $(id), r = $(id + '-ralat');
       if (el && el.type !== 'checkbox') el.setAttribute('aria-invalid', mesej ? 'true' : 'false');
@@ -688,16 +692,15 @@
     }
     function semak() {
       const ok = [
-        tandaRalat('nama', borang.nama.value.trim().length < 3 ? 'Sila isi nama penuh anda.' : ''),
-        tandaRalat('telefon', !telefonSah(borang.telefon.value) ? 'Sila isi nombor telefon yang sah, cth. 012-345 6789.' : ''),
+        tandaRalat('nama', borang.nama.value.trim().length < 3 ? 'Sila isi nama anda.' : ''),
         tandaRalat('negeri', !borang.negeri.value ? 'Sila pilih negeri.' : ''),
         tandaRalat('setuju', !borang.setuju.checked ? 'Sila tandakan persetujuan untuk meneruskan.' : '')
       ];
-      const pertama = ['nama', 'telefon', 'negeri', 'setuju'][ok.indexOf(false)];
+      const pertama = ['nama', 'negeri', 'setuju'][ok.indexOf(false)];
       if (pertama) $(pertama).focus();
       return ok.every(Boolean);
     }
-    ['nama', 'telefon', 'negeri', 'setuju'].forEach((id) =>
+    ['nama', 'negeri', 'setuju'].forEach((id) =>
       $(id).addEventListener('change', () => { if (!$(id + '-ralat').hidden) semak(); }));
 
     function sibuk(ya) {
@@ -714,7 +717,6 @@
       if (!semak()) return;
       const data = {
         nama: borang.nama.value.trim(),
-        telefon: borang.telefon.value.trim(),
         organisasi: borang.organisasi.value.trim(),
         negeri: borang.negeri.value,
         daerah: borang.daerah.value.trim(),
@@ -733,7 +735,7 @@
           hasil = { ok: true, jumlah: simpan.length };
         } else {
           hasil = await panggil('hantar_sokongan', {
-            p_nama: data.nama, p_telefon: data.telefon, p_organisasi: data.organisasi,
+            p_nama: data.nama, p_organisasi: data.organisasi,
             p_negeri: data.negeri, p_daerah: data.daerah, p_setuju: data.setuju
           });
         }

@@ -11,15 +11,16 @@
 ## Fail
 
 - `web/index.html`: halaman pelancaran: gimik 3-2-1 dengan bunyi & mercun, muzik piano latar,
-  senarai 12 aktiviti, borang sokongan.
+  senarai 12 aktiviti, borang sokongan (Nama, Persatuan/BKAN, Negeri, Daerah).
 - `web/dashboard/index.html`: dashboard: jumlah, harian, mengikut negeri & organisasi,
-  senarai penuh dengan carian, pautan WhatsApp, padam rekod, muat turun CSV (dibuka dalam Excel).
+  senarai penuh dengan carian, padam rekod, muat turun CSV (dibuka dalam Excel).
+- `web/logo-kempen.webp`, `web/og.jpg`: logo kempen dan gambar pratonton bila pautan dikongsi.
 - `supabase/skema.sql`: rujukan struktur pangkalan data.
 - `qr/`: kod QR & poster A4 yang menghala terus ke halaman pelancaran.
 
 ## Privasi
 
-Nombor telefon hanya boleh dilihat melalui dashboard (kata laluan). Halaman awam hanya memaparkan
+Senarai penuh hanya boleh dilihat melalui dashboard (kata laluan). Halaman awam hanya memaparkan
 nama pertama dan negeri. Jadual dalam Supabase tidak boleh dibaca terus dari internet.
 
 ## Tukar kata laluan dashboard
