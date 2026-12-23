@@ -121,7 +121,7 @@
     let no = 0;
     $("p-carta").replaceChildren(...(senarai.length ? SEKSYEN.flatMap((x) => {
       const isi = x.soalan.map((s) => [s, ++no]).filter(([s]) => s.id !== "nama_penuh");
-      return [el("h2", "", x.tajuk), el("div", "grid", ...isi.map(([s, n]) => carta(s, n, senarai)))];
+      return [el("h2", "", x.tajuk.split(x.condong)[0], el("em", "", x.condong)), el("div", "grid", ...isi.map(([s, n]) => carta(s, n, senarai)))];
     }) : [el("p", "kosong", kosong)]));
 
     $("kiraan").textContent = senarai.length === data.length ? `${data.length} peserta` : `${senarai.length} daripada ${data.length} peserta`;

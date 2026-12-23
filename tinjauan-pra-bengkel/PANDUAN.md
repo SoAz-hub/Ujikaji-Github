@@ -23,3 +23,7 @@ where kunci = 'hash_kata_laluan_admin';
 ## Ubah soalan
 
 Pilihan jawapan disemak di dua tempat: `web/soalan.js` dan jadual Supabase. Ubah kedua-duanya, jika tidak jawapan baharu akan ditolak.
+
+## Gambar
+
+Foto dalam `web/gambar/` ialah potongan kecil foto percuma Adobe Stock, untuk kegunaan laman ini. Jangan edarkan fail gambar secara berasingan. Gambar bagi setiap pilihan jawapan ditetapkan dalam `web/soalan.js` (`gambar`).

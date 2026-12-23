@@ -8,29 +8,42 @@
 <meta property="og:title" content="Tinjauan Pra-Bengkel PRU-16">
 <meta property="og:description" content="Isi tinjauan ringkas ini sebelum bengkel. 3–5 minit, tanpa perlu log masuk.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#26327a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2326327a'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23ffc845' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="gaya.css">
+<meta name="theme-color" content="#050605">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161816'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23b5d68c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="/fon/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fon/playfair-condong.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/gaya.css">
 </head>
 <body>
-<header>
-  <div class="lebar">
-    <h1>Tinjauan <span class="tb">Pra-Bengkel</span> <span class="tb">PRU-16</span></h1>
-    <div id="pengenalan">
-      <p>Tinjauan ini bertujuan mengenal pasti latar belakang peserta, corak penggunaan media sosial, tahap kemahiran sedia ada serta bidang latihan yang ingin dipelajari.</p>
-      <p>Maklumat digunakan untuk membantu urusetia menyesuaikan pengisian bengkel dengan tahap dan keperluan peserta.</p>
-      <p class="masa">Anggaran masa menjawab: 3–5 minit.</p>
-    </div>
-  </div>
-</header>
+<div class="bingkai">
+  <header class="bar">
+    <p class="jenama">Tinjauan <em>PRU-16</em></p>
+    <ol id="langkah" class="langkah" aria-label="Kemajuan borang"></ol>
+  </header>
+
+  <section id="pengenalan" class="hero">
+    <span class="kilau k1" aria-hidden="true"></span><span class="kilau k2" aria-hidden="true"></span><span class="kilau k3" aria-hidden="true"></span><span class="kilau k4" aria-hidden="true"></span>
+    <p class="lencana">Anggaran masa menjawab: 3–5 minit</p>
+    <h1>Tinjauan <em class="tb">Pra-Bengkel</em> <span class="tb">PRU-16</span></h1>
+    <p>Tinjauan ini bertujuan mengenal pasti latar belakang peserta, corak penggunaan media sosial, tahap kemahiran sedia ada serta bidang latihan yang ingin dipelajari.</p>
+    <p>Maklumat digunakan untuk membantu urusetia menyesuaikan pengisian bengkel dengan tahap dan keperluan peserta.</p>
+    <a class="cta" href="#borang">Mula isi <span class="anak" aria-hidden="true"></span></a>
+  </section>
+</div>
+
+<div id="galeri" class="galeri">
+  <div id="jalur" aria-hidden="true"></div>
+  <button type="button" id="henti" class="kecil" aria-pressed="false">Hentikan gerakan</button>
+</div>
+
 <main class="lebar">
   <noscript><p>Sila aktifkan JavaScript dalam pelayar anda untuk mengisi borang ini.</p></noscript>
   <form id="borang" novalidate hidden>
-    <div class="kemajuan"><ol id="langkah"></ol></div>
-    <h2 id="tajuk" tabindex="-1"></h2>
-    <p class="wajib">Semua soalan wajib dijawab.</p>
+    <div class="sepanduk" id="sepanduk">
+      <p id="bahagian"></p>
+      <h2 id="tajuk" tabindex="-1"></h2>
+      <p class="wajib">Semua soalan wajib dijawab.</p>
+    </div>
     <div id="medan"></div>
     <p id="ralat" class="ralat-utama" role="alert" hidden></p>
     <div class="butang">
@@ -39,13 +52,13 @@
     </div>
   </form>
   <section id="selesai" hidden>
-    <h2 tabindex="-1">Terima kasih, jawapan anda telah diterima.</h2>
+    <h2 tabindex="-1">Terima kasih, <em>jawapan anda telah diterima.</em></h2>
     <p>Anda boleh tutup halaman ini.</p>
     <button type="button" id="lagi" class="kedua">Isi untuk peserta lain</button>
   </section>
 </main>
-<script src="tetapan.js"></script>
-<script src="soalan.js"></script>
-<script src="borang.js"></script>
+<script src="/tetapan.js"></script>
+<script src="/soalan.js"></script>
+<script src="/borang.js"></script>
 </body>
 </html>

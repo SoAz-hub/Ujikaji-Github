@@ -1,9 +1,10 @@
 // Semua soalan borang. "id" sepadan dengan nama lajur dalam jadual Supabase.
 // Jika pilihan jawapan diubah di sini, ubah juga semakan dalam supabase/skema.sql.
+// gambar: fail dalam /gambar, ikut turutan pilihan. condong: perkataan tajuk dalam huruf serif.
 // jenis: teks | perenggan | satu | banyak | skala
 window.SEKSYEN = [
   {
-    tajuk: "Maklumat Peserta",
+    tajuk: "Maklumat Peserta", condong: "Peserta", ringkas: "Peserta",
     soalan: [
       { id: "nama_penuh", jenis: "teks", teks: "Nama Penuh", auto: "name", max: 150 },
       { id: "negeri", jenis: "satu", teks: "Negeri", pilihan: ["Terengganu", "Perak", "Kelantan", "Johor", "Pahang", "Melaka", "Wilayah", "Perlis", "Kedah", "Negeri Sembilan", "Pulau Pinang", "Selangor", "Sabah", "Sarawak"] },
@@ -15,24 +16,24 @@ window.SEKSYEN = [
     ]
   },
   {
-    tajuk: "Penggunaan & Kemahiran Media Sosial",
+    tajuk: "Penggunaan & Kemahiran Media Sosial", condong: "Media Sosial", ringkas: "Media Sosial",
     soalan: [
       { id: "platform", jenis: "banyak", teks: "Platform media sosial manakah yang paling kerap anda gunakan?", pilihan: ["TikTok", "Instagram", "Facebook", "X", "YouTube", "Threads", "Telegram", "Lain-lain"] },
       { id: "tempoh_harian", jenis: "satu", teks: "Secara purata, berapa lama anda menggunakan media sosial setiap hari?", pilihan: ["Kurang 1 jam", "1–2 jam", "3–4 jam", "5–6 jam", "Lebih 6 jam"] },
       { id: "aktiviti", jenis: "banyak", teks: "Apakah aktiviti yang biasa anda lakukan di media sosial?", pilihan: ["Melihat kandungan", "Share atau repost", "Menulis posting", "Menghasilkan video", "Menghasilkan grafik", "Membuat Live", "Mengurus akaun atau page"] },
       { id: "pernah_hasil_content", jenis: "satu", teks: "Pernahkah anda menghasilkan content sendiri untuk tontonan umum?", pilihan: ["Kerap", "Kadang-kadang", "Pernah beberapa kali", "Belum pernah"] },
-      { id: "bentuk_content", jenis: "banyak", teks: "Apakah bentuk content yang paling anda selesa hasilkan?", pilihan: ["Video pendek TikTok/Reels", "Video panjang", "Grafik atau infografik", "Foto", "Penulisan", "Podcast atau audio", "Live", "Belum pernah menghasilkan content"] },
+      { id: "bentuk_content", jenis: "banyak", gambar: "tripod kamera warna lensa buku mikrofon pentas kerusi".split(" "), teks: "Apakah bentuk content yang paling anda selesa hasilkan?", pilihan: ["Video pendek TikTok/Reels", "Video panjang", "Grafik atau infografik", "Foto", "Penulisan", "Podcast atau audio", "Live", "Belum pernah menghasilkan content"] },
       { id: "tahap_kemahiran", jenis: "skala", teks: "Bagaimanakah anda menilai tahap kemahiran anda menghasilkan content media sosial sekarang?", hujung: ["Sangat asas", "Sangat mahir"] },
       { id: "kemahiran_sedia_ada", jenis: "banyak", teks: "Apakah kemahiran media sosial yang telah anda miliki?", pilihan: ["Rakaman video", "Video editing", "Canva & graphic design", "Fotografi", "Copywriting", "Penulisan skrip", "Bercakap depan kamera", "Live streaming", "Analitik media sosial", "Belum mempunyai kemahiran khusus"] },
       { id: "halangan", jenis: "banyak", teks: "Apakah halangan terbesar yang menyebabkan anda kurang menghasilkan content?", pilihan: ["Tidak tahu apa hendak dibuat", "Tidak mahir editing", "Malu depan kamera", "Kekangan masa", "Kekurangan peralatan", "Takut komen dan kritikan", "Kurang keyakinan", "Tidak tahu cara membina audience", "Tidak Berkaitan"] }
     ]
   },
   {
-    tajuk: "Minat & Keperluan Latihan",
+    tajuk: "Minat & Keperluan Latihan", condong: "Latihan", ringkas: "Latihan",
     soalan: [
       { id: "minat_content_creator", jenis: "skala", teks: "Jika diberikan latihan dan bimbingan, sejauh mana anda berminat menjadi content creator berkaitan isu masyarakat dan penerangan organisasi?", hujung: ["Tidak berminat", "Sangat berminat"] },
-      { id: "peranan_diminati", jenis: "banyak", teks: "Jika menyertai sebuah pasukan media, apakah peranan yang paling anda minati?", pilihan: ["On-Camera Talent", "Penulis skrip", "Video Editor", "Graphic Designer", "Jurugambar/Videografer", "Researcher & Fact Checker", "Social Media Manager", "Pengurus TikTok/Reels", "Produksi di belakang tabir"] },
-      { id: "bidang_content", jenis: "banyak", teks: "Bidang content apakah yang paling anda minati?", pilihan: ["Agama & dakwah", "Mahasiswa & pendidikan", "Ekonomi & kos sara hidup", "Isu masyarakat", "Antarabangsa & Palestin", "Belia", "Teknologi & AI", "Sejarah", "Dasar awam", "Isu semasa", "Lain-lain"] },
+      { id: "peranan_diminati", jenis: "banyak", gambar: "lampu buku suntingan tablet jurugambar akhbar telefon tripod pengarah".split(" "), teks: "Jika menyertai sebuah pasukan media, apakah peranan yang paling anda minati?", pilihan: ["On-Camera Talent", "Penulis skrip", "Video Editor", "Graphic Designer", "Jurugambar/Videografer", "Researcher & Fact Checker", "Social Media Manager", "Pengurus TikTok/Reels", "Produksi di belakang tabir"] },
+      { id: "bidang_content", jenis: "banyak", gambar: "masjid buku ekonomi orang merpati belia cip sejarah undang akhbar bokeh".split(" "), teks: "Bidang content apakah yang paling anda minati?", pilihan: ["Agama & dakwah", "Mahasiswa & pendidikan", "Ekonomi & kos sara hidup", "Isu masyarakat", "Antarabangsa & Palestin", "Belia", "Teknologi & AI", "Sejarah", "Dasar awam", "Isu semasa", "Lain-lain"] },
       { id: "kemahiran_ingin_dipelajari", jenis: "banyak", tepat: 3, teks: "Apakah TIGA kemahiran yang paling anda mahu pelajari dalam bengkel ini?", pilihan: ["Mencari idea content", "Membina hook yang menarik", "Menulis skrip", "Bercakap depan kamera", "Teknik rakaman menggunakan telefon", "CapCut & video editing", "Canva & grafik", "TikTok & Reels", "Storytelling", "Fact checking", "Penggunaan AI untuk menghasilkan content", "Memahami algoritma media sosial"] },
       { id: "kekerapan_mampu", jenis: "satu", teks: "Selepas menerima latihan, secara realistik berapa kerap anda mampu menghasilkan content?", pilihan: ["Belum pasti", "1 content sebulan", "1 content seminggu", "2–3 content seminggu", "4–5 content seminggu", "Hampir setiap hari"] },
       { id: "bantuan_diperlukan", jenis: "banyak", teks: "Apakah bantuan yang paling anda perlukan untuk menghasilkan content secara konsisten?", pilihan: ["Senarai idea dan topik", "Skrip", "Bahan fakta dan data", "Template grafik", "Template video", "Mentor atau pembimbing", "Peralatan", "Pasukan produksi", "Latihan susulan", "Komuniti content creator untuk saling membantu"] },

@@ -36,7 +36,7 @@
     const berkumpulan = !["teks", "perenggan"].includes(s.jenis);
     const nota = s.nota || (s.tepat ? `Pilih tepat ${s.tepat}.` : s.jenis === "banyak" ? "Boleh pilih lebih daripada satu." : "");
     const terang = [nota && `n-${s.id}`, `r-${s.id}`].filter(Boolean).join(" ");
-    const label = [el("span", { class: "no" }, `${no}.`), el("span", {}, s.teks)];
+    const label = [el("span", { class: "no" }, String(no)), el("span", {}, s.teks)];
     const kotak = el(berkumpulan ? "fieldset" : "div", { class: "soalan", id: `s-${s.id}`, "aria-describedby": berkumpulan && terang });
     kotak.append(berkumpulan
       ? el("legend", {}, el("span", { class: "label" }, ...label))
@@ -55,13 +55,15 @@
       const skala = s.jenis === "skala";
       const senarai = skala ? ["1", "2", "3", "4", "5"] : s.pilihan;
       const pendek = !skala && senarai.every((p) => p.length <= 15);
-      const grid = el("div", { class: skala ? "skala" : `pilihan${pendek ? " pendek" : ""}` });
+      const grid = el("div", { class: skala ? "skala" : `pilihan${s.gambar ? " bergambar" : pendek ? " pendek" : ""}` });
       senarai.forEach((p, n) => {
         const i = el("input", { type: s.jenis === "banyak" ? "checkbox" : "radio", name: s.id, value: p });
         i.checked = s.jenis === "banyak" ? (nilai || []).includes(p) : String(nilai) === p;
         if (skala && n === 0) i.setAttribute("aria-label", `1, ${s.hujung[0]}`);
         if (skala && n === 4) i.setAttribute("aria-label", `5, ${s.hujung[1]}`);
-        grid.append(el("label", {}, i, el("span", {}, p)));
+        const label = el("label", {}, i, el("span", {}, ...p.split(/(?<=\/)/).flatMap((x, k) => k ? [el("wbr"), x] : [x])));
+        if (s.gambar) label.prepend(el("img", { src: `/gambar/${s.gambar[n]}.webp`, alt: "", width: 400, height: 400, loading: "lazy" }));
+        grid.append(label);
       });
       kotak.append(grid);
       if (skala) kotak.append(el("div", { class: "hujung", "aria-hidden": "true" }, el("span", {}, s.hujung[0]), el("span", {}, s.hujung[1])));
@@ -79,12 +81,15 @@
   function papar(fokus) {
     const h = draf.halaman, seksyen = SEKSYEN[h];
     let no = SEKSYEN.slice(0, h).reduce((n, x) => n + x.soalan.length, 0);
-    $("pengenalan").hidden = h > 0;
-    $("tajuk").textContent = seksyen.tajuk;
-    $("langkah").replaceChildren(...SEKSYEN.map((_, i) =>
-      el("li", { class: i === h ? "kini" : i < h ? "siap" : "", "aria-current": i === h && "step" }, `Bahagian ${i + 1}`)));
+    $("pengenalan").hidden = $("galeri").hidden = h > 0;
+    const [depan] = seksyen.tajuk.split(seksyen.condong);
+    $("tajuk").replaceChildren(depan, el("em", {}, seksyen.condong));
+    $("bahagian").textContent = `Bahagian ${h + 1} daripada ${SEKSYEN.length}`;
+    $("sepanduk").className = `sepanduk s${h + 1}`;
+    $("langkah").replaceChildren(...SEKSYEN.map((x, i) =>
+      el("li", { class: i === h ? "kini" : i < h ? "siap" : "", "aria-current": i === h && "step" }, el("span", {}, x.ringkas))));
     medan.replaceChildren(...seksyen.soalan.map((s) => binaSoalan(s, ++no)));
-    seksyen.soalan.forEach(hadkan);
+    seksyen.soalan.forEach((s) => { hadkan(s); tandaSiap(s); });
     $("kembali").hidden = h === 0;
     $("seterusnya").textContent = h === SEKSYEN.length - 1 ? "Hantar" : "Seterusnya";
     ralat.hidden = true;
@@ -99,6 +104,7 @@
     if (s.jenis === "banyak") return (n || []).length ? "" : "Sila pilih sekurang-kurangnya satu.";
     return n ? "" : "Sila pilih satu jawapan.";
   }
+  function tandaSiap(s) { $(`s-${s.id}`).classList.toggle("siap", !semak(s)); }
   function tandaSalah(s, mesej) {
     const p = $(`r-${s.id}`), i = $(`i-${s.id}`);
     p.textContent = mesej; p.hidden = !mesej;
@@ -114,7 +120,7 @@
     } else {
       draf.jawapan[s.id] = s.jenis === "skala" ? Number(e.target.value) : e.target.value;
     }
-    simpan();
+    simpan(); tandaSiap(s);
     if (!$(`r-${s.id}`).hidden) tandaSalah(s, semak(s));
   });
 
@@ -160,7 +166,7 @@
       if (!r.ok && r.status !== 409) throw new Error(`HTTP ${r.status}: ${await r.text()}`);
       try { sessionStorage.removeItem(SIMPAN); } catch {}
       draf = drafBaru();
-      borang.hidden = true; $("selesai").hidden = false;
+      borang.hidden = true; $("selesai").hidden = $("galeri").hidden = false; $("langkah").replaceChildren();
       scrollTo(0, 0); $("selesai").querySelector("h2").focus({ preventScroll: true });
     } catch (x) {
       console.error(x);
@@ -171,6 +177,23 @@
       butang.disabled = false; butang.textContent = "Hantar";
     }
   }
+
+  /* ---------- Jalur gambar ---------- */
+  const JALUR = [
+    "masjid tripod cip belia lensa pentas buku orang akhbar",
+    "mikrofon kl warna kamera sejarah telefon jurugambar ekonomi pengarah",
+    "tablet kerusi merpati suntingan bokeh lampu undang glob perpustakaan"
+  ];
+  $("jalur").replaceChildren(...JALUR.map((senarai) => {
+    const nama = senarai.split(" ");
+    // Senarai digandakan supaya gerakan bersambung tanpa putus.
+    return el("div", { class: "baris" }, ...[...nama, ...nama].map((n) => el("img", { src: `/gambar/${n}.webp`, alt: "", width: 400, height: 400 })));
+  }));
+  $("henti").addEventListener("click", () => {
+    const henti = $("galeri").classList.toggle("henti");
+    $("henti").setAttribute("aria-pressed", String(henti));
+    $("henti").textContent = henti ? "Gerakkan semula" : "Hentikan gerakan";
+  });
 
   $("lagi").addEventListener("click", () => papar(true));
   papar(false);
