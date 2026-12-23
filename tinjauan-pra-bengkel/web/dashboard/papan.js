@@ -77,7 +77,7 @@
   /* ---------- Carta ---------- */
   function kira(s, senarai) {
     const m = new Map((s.pilihan || (s.jenis === "skala" ? [1, 2, 3, 4, 5] : [])).map((p) => [p, { nama: String(p), n: 0 }]));
-    for (const r of senarai) for (const v of [].concat(r[s.id])) {
+    for (const r of senarai) for (const v of [].concat(r[s.id] ?? [])) {
       const k = s.jenis === "teks" ? v.trim().replace(/\s+/g, " ").toLowerCase() : v;
       if (!m.has(k)) m.set(k, { nama: v.trim(), n: 0 });
       m.get(k).n++;
@@ -158,7 +158,7 @@
     $("b-nama").textContent = r.nama_penuh;
     $("b-masa").textContent = `Dihantar ${masa.format(new Date(r.dihantar_pada))}`;
     $("b-isi").replaceChildren(...SEKSYEN.flatMap((x) => [el("h3", "", x.tajuk), el("dl", "", ...x.soalan.flatMap((s) =>
-      [el("dt", "", `${++no}. ${s.teks}`), el("dd", "", [].concat(r[s.id]).join(", ") + (s.jenis === "skala" ? " / 5" : ""))]))]));
+      [el("dt", "", `${++no}. ${s.teks}`), el("dd", "", [].concat(r[s.id] ?? []).join(", ") + (r[s.id] == null ? "–" : "") + (s.jenis === "skala" ? " / 5" : ""))]))]));
     $("b-sah").hidden = $("b-ralat").hidden = true; $("b-padam").hidden = false;
     $("butiran").showModal(); $("butiran").scrollTop = 0;
   }
@@ -180,7 +180,7 @@
     // Awalan ' menghalang Excel daripada menjalankan teks peserta sebagai formula.
     const q = (v) => { let s = String(v); if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
     const baris = [["Dihantar", ...SOALAN.map((s) => s.teks)], ...ditapis().reverse().map((r) =>
-      [masa.format(new Date(r.dihantar_pada)), ...SOALAN.map((s) => [].concat(r[s.id]).join("; "))])];
+      [masa.format(new Date(r.dihantar_pada)), ...SOALAN.map((s) => [].concat(r[s.id] ?? []).join("; "))])];
     const a = el("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + baris.map((b) => b.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
     a.download = `tinjauan-pra-bengkel-${hari.format(new Date())}.csv`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);

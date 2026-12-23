@@ -1,6 +1,7 @@
 // Semua soalan borang. "id" sepadan dengan nama lajur dalam jadual Supabase.
 // Jika pilihan jawapan diubah di sini, ubah juga semakan dalam supabase/skema.sql.
 // gambar: fail dalam /gambar, ikut turutan pilihan. condong: perkataan tajuk dalam huruf serif.
+// tepat: mesti pilih tepat sebanyak ini. maks: boleh pilih sehingga sebanyak ini.
 // jenis: teks | perenggan | satu | banyak | skala
 window.SEKSYEN = [
   {
@@ -21,6 +22,7 @@ window.SEKSYEN = [
       { id: "platform", jenis: "banyak", teks: "Platform media sosial manakah yang paling kerap anda gunakan?", pilihan: ["TikTok", "Instagram", "Facebook", "X", "YouTube", "Threads", "Telegram", "Lain-lain"] },
       { id: "tempoh_harian", jenis: "satu", teks: "Secara purata, berapa lama anda menggunakan media sosial setiap hari?", pilihan: ["Kurang 1 jam", "1–2 jam", "3–4 jam", "5–6 jam", "Lebih 6 jam"] },
       { id: "aktiviti", jenis: "banyak", teks: "Apakah aktiviti yang biasa anda lakukan di media sosial?", pilihan: ["Melihat kandungan", "Share atau repost", "Menulis posting", "Menghasilkan video", "Menghasilkan grafik", "Membuat Live", "Mengurus akaun atau page"] },
+      { id: "kategori_isu", jenis: "banyak", maks: 3, gambar: "kl merpati masjid buku belia ekonomi suntingan orang mikrofon telefon pentas cip".split(" "), teks: "Apakah kategori isu atau kandungan yang paling menarik perhatian anda di media sosial?", pilihan: ["Politik dan perkembangan semasa tanah air", "Isu umat Islam dan antarabangsa", "Agama, dakwah dan pemikiran Islam", "Pendidikan dan pengajian di Mesir", "Kehidupan, kebajikan dan isu mahasiswa", "Ekonomi dan kos sara hidup", "Kerjaya dan masa depan graduan", "Isu sosial dan kekeluargaan", "Kontroversi, perdebatan dan kenyataan tokoh", "Isu viral dan fenomena semasa", "Motivasi, inspirasi dan kejayaan individu", "Teknologi dan kecerdasan buatan (AI)"] },
       { id: "pernah_hasil_content", jenis: "satu", teks: "Pernahkah anda menghasilkan content sendiri untuk tontonan umum?", pilihan: ["Kerap", "Kadang-kadang", "Pernah beberapa kali", "Belum pernah"] },
       { id: "bentuk_content", jenis: "banyak", gambar: "tripod kamera warna lensa buku mikrofon pentas kerusi".split(" "), teks: "Apakah bentuk content yang paling anda selesa hasilkan?", pilihan: ["Video pendek TikTok/Reels", "Video panjang", "Grafik atau infografik", "Foto", "Penulisan", "Podcast atau audio", "Live", "Belum pernah menghasilkan content"] },
       { id: "tahap_kemahiran", jenis: "skala", teks: "Bagaimanakah anda menilai tahap kemahiran anda menghasilkan content media sosial sekarang?", hujung: ["Sangat asas", "Sangat mahir"] },

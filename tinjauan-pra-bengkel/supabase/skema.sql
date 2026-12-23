@@ -12,6 +12,7 @@ create table public.tinjauan (
   platform text[] not null check (cardinality(platform) between 1 and 8 and array_position(platform, null) is null and platform <@ array['TikTok', 'Instagram', 'Facebook', 'X', 'YouTube', 'Threads', 'Telegram', 'Lain-lain']),
   tempoh_harian text not null check (tempoh_harian in ('Kurang 1 jam', '1–2 jam', '3–4 jam', '5–6 jam', 'Lebih 6 jam')),
   aktiviti text[] not null check (cardinality(aktiviti) between 1 and 7 and array_position(aktiviti, null) is null and aktiviti <@ array['Melihat kandungan', 'Share atau repost', 'Menulis posting', 'Menghasilkan video', 'Menghasilkan grafik', 'Membuat Live', 'Mengurus akaun atau page']),
+  kategori_isu text[] check (cardinality(kategori_isu) between 1 and 3 and array_position(kategori_isu, null) is null and kategori_isu <@ array['Politik dan perkembangan semasa tanah air', 'Isu umat Islam dan antarabangsa', 'Agama, dakwah dan pemikiran Islam', 'Pendidikan dan pengajian di Mesir', 'Kehidupan, kebajikan dan isu mahasiswa', 'Ekonomi dan kos sara hidup', 'Kerjaya dan masa depan graduan', 'Isu sosial dan kekeluargaan', 'Kontroversi, perdebatan dan kenyataan tokoh', 'Isu viral dan fenomena semasa', 'Motivasi, inspirasi dan kejayaan individu', 'Teknologi dan kecerdasan buatan (AI)']),
   pernah_hasil_content text not null check (pernah_hasil_content in ('Kerap', 'Kadang-kadang', 'Pernah beberapa kali', 'Belum pernah')),
   bentuk_content text[] not null check (cardinality(bentuk_content) between 1 and 8 and array_position(bentuk_content, null) is null and bentuk_content <@ array['Video pendek TikTok/Reels', 'Video panjang', 'Grafik atau infografik', 'Foto', 'Penulisan', 'Podcast atau audio', 'Live', 'Belum pernah menghasilkan content']),
   tahap_kemahiran smallint not null check (tahap_kemahiran between 1 and 5),
@@ -30,7 +31,7 @@ create table public.tinjauan (
 -- Mereka tidak boleh membaca, mengubah atau memadam apa-apa jawapan.
 alter table public.tinjauan enable row level security;
 revoke all on public.tinjauan from anon, authenticated;
-grant insert (id, nama_penuh, negeri, jantina, tahun_pengajian, bidang_pengajian, kawasan_dun, kawasan_parlimen, platform, tempoh_harian, aktiviti, pernah_hasil_content, bentuk_content, tahap_kemahiran, kemahiran_sedia_ada, halangan, minat_content_creator, peranan_diminati, bidang_content, kemahiran_ingin_dipelajari, kekerapan_mampu, bantuan_diperlukan, harapan) on public.tinjauan to anon;
+grant insert (id, nama_penuh, negeri, jantina, tahun_pengajian, bidang_pengajian, kawasan_dun, kawasan_parlimen, platform, tempoh_harian, aktiviti, kategori_isu, pernah_hasil_content, bentuk_content, tahap_kemahiran, kemahiran_sedia_ada, halangan, minat_content_creator, peranan_diminati, bidang_content, kemahiran_ingin_dipelajari, kekerapan_mampu, bantuan_diperlukan, harapan) on public.tinjauan to anon;
 create policy "Orang awam boleh hantar jawapan" on public.tinjauan
   for insert to anon with check (true);
 

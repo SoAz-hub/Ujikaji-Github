@@ -34,7 +34,7 @@
 
   function binaSoalan(s, no) {
     const berkumpulan = !["teks", "perenggan"].includes(s.jenis);
-    const nota = s.nota || (s.tepat ? `Pilih tepat ${s.tepat}.` : s.jenis === "banyak" ? "Boleh pilih lebih daripada satu." : "");
+    const nota = s.nota || (s.tepat ? `Pilih tepat ${s.tepat}.` : s.maks ? `Boleh pilih maksimum ${s.maks}.` : s.jenis === "banyak" ? "Boleh pilih lebih daripada satu." : "");
     const terang = [nota && `n-${s.id}`, `r-${s.id}`].filter(Boolean).join(" ");
     const label = [el("span", { class: "no" }, String(no)), el("span", {}, s.teks)];
     const kotak = el(berkumpulan ? "fieldset" : "div", { class: "soalan", id: `s-${s.id}`, "aria-describedby": berkumpulan && terang });
@@ -73,8 +73,9 @@
   }
 
   function hadkan(s) {
-    if (!s.tepat) return;
-    const penuh = (draf.jawapan[s.id] || []).length >= s.tepat;
+    const had = s.tepat || s.maks;
+    if (!had) return;
+    const penuh = (draf.jawapan[s.id] || []).length >= had;
     medan.querySelectorAll(`input[name="${s.id}"]`).forEach((i) => { i.disabled = penuh && !i.checked; });
   }
 
@@ -129,20 +130,27 @@
     draf.halaman--; simpan(); papar(true);
   });
 
+  // Tandakan soalan yang belum lengkap di halaman ini dan pergi ke yang pertama.
+  function tunjukSalah() {
+    const semua = SEKSYEN[draf.halaman].soalan;
+    semua.forEach((s) => tandaSalah(s, semak(s)));
+    const pertama = semua.find(semak);
+    if (!pertama) return false;
+    const k = $(`s-${pertama.id}`);
+    k.scrollIntoView({ block: "start" });
+    k.querySelector("input:not(:disabled), textarea").focus({ preventScroll: true });
+    return true;
+  }
+
   borang.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (menghantar) return;
     ralat.hidden = true;
-    const semua = SEKSYEN[draf.halaman].soalan;
-    semua.forEach((s) => tandaSalah(s, semak(s)));
-    const pertama = semua.find(semak);
-    if (pertama) {
-      const k = $(`s-${pertama.id}`);
-      k.scrollIntoView({ block: "start" });
-      k.querySelector("input:not(:disabled), textarea").focus({ preventScroll: true });
-      return;
-    }
+    if (tunjukSalah()) return;
     if (draf.halaman < SEKSYEN.length - 1) { draf.halaman++; simpan(); papar(true); return; }
+    // Draf lama mungkin belum ada jawapan bagi soalan yang baru ditambah.
+    const tertinggal = SEKSYEN.findIndex((x) => x.soalan.some(semak));
+    if (tertinggal >= 0) { draf.halaman = tertinggal; simpan(); papar(false); tunjukSalah(); return; }
     await hantar();
   });
 
