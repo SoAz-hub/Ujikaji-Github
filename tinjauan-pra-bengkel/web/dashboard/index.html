@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Tinjauan Pra-Bengkel PRU-16</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#26327a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2326327a'/%3E%3Cpath d='M9 22v-6M16 22V9M23 22v-9' stroke='%23ffc845' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/gaya.css">
+<link rel="stylesheet" href="/dashboard/papan.css">
+</head>
+<body>
+<header class="atas">
+  <div class="luas">
+    <h1>Dashboard Tinjauan <span class="tb">Pra-Bengkel</span> <span class="tb">PRU-16</span></h1>
+    <div id="alat" class="alat" hidden>
+      <button type="button" id="muat">Muat semula</button>
+      <button type="button" id="keluar">Log keluar</button>
+    </div>
+  </div>
+</header>
+
+<main id="masuk" class="lebar" hidden>
+  <form id="borang-masuk">
+    <h2>Log masuk admin</h2>
+    <label for="kata" class="label-masuk">Kata laluan</label>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <input type="password" id="kata" autocomplete="current-password" required maxlength="72">
+    <p id="ralat-masuk" class="salah" role="alert" hidden></p>
+    <button type="submit">Log masuk</button>
+  </form>
+</main>
+
+<main id="papan" class="luas" hidden>
+  <p id="ralat-papan" class="ralat-utama" role="alert" hidden></p>
+  <div class="tapis" role="group" aria-label="Tapis jawapan">
+    <label>Negeri <select id="t-negeri"></select></label>
+    <label>Jantina <select id="t-jantina"></select></label>
+    <label>Tahun Pengajian <select id="t-tahun_pengajian"></select></label>
+    <label class="cari">Cari <input type="search" id="cari" placeholder="Nama, bidang, DUN atau Parlimen"></label>
+    <button type="button" id="kosongkan" class="kedua" hidden>Buang tapisan</button>
+  </div>
+
+  <dl class="angka">
+    <div><dt>Jumlah jawapan</dt><dd id="a-jumlah"></dd></div>
+    <div><dt>Diterima hari ini</dt><dd id="a-hari"></dd></div>
+    <div><dt>Purata tahap kemahiran</dt><dd id="a-mahir"></dd></div>
+    <div><dt>Purata minat jadi content creator</dt><dd id="a-minat"></dd></div>
+  </dl>
+
+  <div class="tab" role="tablist" aria-label="Paparan">
+    <button type="button" role="tab" id="tab-carta" aria-controls="p-carta" aria-selected="true">Carta</button>
+    <button type="button" role="tab" id="tab-peserta" aria-controls="p-peserta" aria-selected="false" tabindex="-1">Senarai peserta</button>
+  </div>
+
+  <div id="p-carta" role="tabpanel" aria-labelledby="tab-carta"></div>
+  <div id="p-peserta" role="tabpanel" aria-labelledby="tab-peserta" hidden>
+    <div class="baris-atas"><p id="kiraan"></p><button type="button" id="csv">Muat turun Excel (CSV)</button></div>
+    <div class="gulung" tabindex="0" role="region" aria-label="Senarai peserta">
+      <table>
+        <thead><tr><th>Nama Penuh</th><th>Negeri</th><th>Tahun</th><th>Bidang Pengajian</th><th>DUN</th><th>Parlimen</th><th>Dihantar</th></tr></thead>
+        <tbody id="badan"></tbody>
+      </table>
+    </div>
+    <button type="button" id="lagi" class="kedua" hidden>Tunjuk lagi</button>
+  </div>
+</main>
+
+<dialog id="butiran" aria-labelledby="b-nama">
+  <div class="b-atas"><div><h2 id="b-nama"></h2><p id="b-masa"></p></div><button type="button" id="b-tutup" class="kedua">Tutup</button></div>
+  <div id="b-isi"></div>
+  <div class="b-bawah">
+    <button type="button" id="b-padam" class="bahaya">Padam jawapan ini</button>
+    <div id="b-sah" hidden>
+      <p>Padam jawapan ini selama-lamanya?</p>
+      <button type="button" id="b-ya" class="bahaya penuh">Ya, padam</button>
+      <button type="button" id="b-batal" class="kedua">Batal</button>
+    </div>
+    <p id="b-ralat" class="salah" role="alert" hidden></p>
+  </div>
+</dialog>
+<script src="/tetapan.js"></script>
+<script src="/soalan.js"></script>
+<script src="/dashboard/papan.js"></script>
+</body>
+</html>
